@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Input } from "~/components/Input";
 import { Checkbox } from "~/components/Checkbox";
 import { ProductCategoryRow } from "~/products/ProductCategoryRow";
@@ -13,16 +13,12 @@ export function Products({ products }: { products: Product[] }) {
 	const [showStockedOnly, setShowStockedOnly] = useState(false);
 	const [search, setSearch] = useState("");
 
-	const visibleProducts = useMemo(
-		() =>
-			products.filter((product) => {
-				if (showStockedOnly && !product.stocked) return false;
-				if (search && !product.name.toLowerCase().includes(search.toLowerCase()))
-					return false;
-				return true;
-			}),
-		[products, showStockedOnly, search],
-	);
+	const visibleProducts = products.filter((product) => {
+		if (showStockedOnly && !product.stocked) return false;
+		if (search && !product.name.toLowerCase().includes(search.toLowerCase()))
+			return false;
+		return true;
+	});
 
 	return (
 		<div className="container my-3">
