@@ -30,8 +30,8 @@ export function Timer() {
 
 	return <div className="container my-3 space-y-2">
 		<Input
-			value={duration}
-			onChange={setDuration}
+			value={String(duration)}
+			onChange={(value) => setDuration(Number(value))}
 			placeholder="Timer..."
 		/>
 		<p>

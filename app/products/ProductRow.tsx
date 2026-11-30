@@ -1,8 +1,12 @@
-export function ProductRow ({product}:{product:any}){
-	const style = product.stocked ? undefined : {color:'red'}
+import { formatPrice, type Product } from "~/products/product";
 
-	return <tr>
-		<td style={style}>{product.name}</td>
-		<td>{product.price}</td>
-	</tr>
+export function ProductRow({ product }: { product: Product }) {
+	return (
+		<tr>
+			<td className={product.stocked ? undefined : "text-danger"}>
+				{product.name}
+			</td>
+			<td>{formatPrice(product.price)}</td>
+		</tr>
+	);
 }
