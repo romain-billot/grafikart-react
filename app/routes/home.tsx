@@ -20,17 +20,6 @@ export async function clientLoader({ request }: Route.ClientLoaderArgs) {
 	return { products };
 }
 
-/** Affiché pendant le premier chargement du loader. */
-export function HydrateFallback() {
-	return (
-		<div className="container my-3">
-			<div className="spinner-border" role="status">
-				<span className="visually-hidden">Chargement…</span>
-			</div>
-		</div>
-	);
-}
-
 export default function Home({ loaderData }: Route.ComponentProps) {
 	return <Products products={loaderData.products} />;
 }

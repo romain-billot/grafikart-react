@@ -52,6 +52,17 @@ export default function App() {
   return <Outlet />;
 }
 
+/** Affiché pendant le premier chargement du loader (SPA mode). */
+export function HydrateFallback() {
+  return (
+    <div className="container my-3">
+      <div className="spinner-border" role="status">
+        <span className="visually-hidden">Chargement…</span>
+      </div>
+    </div>
+  );
+}
+
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   let message = "Oops!";
   let details = "An unexpected error occurred.";
